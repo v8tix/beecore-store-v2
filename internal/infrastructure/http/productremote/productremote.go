@@ -39,7 +39,20 @@ func (c *Client) FindProduct(ctx context.Context, id, token string) (domain.Prod
 // (products/search/count) and its search endpoint (products/search)
 // separately, pairing the results into a single domain.ProductPage. page
 // is zero-based (0,1,2,...).
+//
+// Deliberately borrows the "slow" profile's deadline/retry budget (same
+// precedent as orderremote.GetOrdersByUserID) rather than c.deadline()'s
+// "fast" 1s -- that's what was too tight. Reproduced live: searching "ropa"
+// timed out with "service ... timeout occurred" against count/search
+// because beecore-stores' hybrid search can call OpenAI's embeddings API
+// server-side, itself given a 10s "slow" budget there -- the 1s "fast"
+// profile here was cutting the client off before a legitimate, still-in-
+// flight server-side call could finish.
 func (c *Client) FindPaginatedProducts(ctx context.Context, searchTerm string, page int64, token string) (domain.ProductPage, error) {
+	profile := c.cfg.HTTPClient.GetSlow()
+	deadline := profile.Timeout.Duration()
+	retryPolicy := kawa.NewExponentialRetryPolicy(profile.MaxRetries, profile.RetryInterval.Duration())
+
 	countURL := fmt.Sprintf("%s/%s", c.cfg.Integration.V1.StoresURL, "products/search/count")
 	cq := url.Values{}
 	cq.Set("q", searchTerm)
@@ -47,8 +60,8 @@ func (c *Client) FindPaginatedProducts(ctx context.Context, searchTerm string, p
 
 	countCall := kawa.NewCall[kawa.NoReq, stores.GetProductsSearchCountEnvV1Res](c.cfg.Web.HTTPClient, kawa.Get, countURL).
 		WithHeaders(httpshared.BuildAuthHeader(token)).
-		WithDeadline(c.deadline()).
-		WithRetryPolicy(c.retryPolicy())
+		WithDeadline(deadline).
+		WithRetryPolicy(retryPolicy)
 
 	countEnv, err := countCall.DoWithRetry(ctx, nil)
 	if err != nil {
@@ -68,8 +81,8 @@ func (c *Client) FindPaginatedProducts(ctx context.Context, searchTerm string, p
 
 	searchCall := kawa.NewCall[kawa.NoReq, stores.GetProductsEnvV1Res](c.cfg.Web.HTTPClient, kawa.Get, searchURL).
 		WithHeaders(httpshared.BuildAuthHeader(token)).
-		WithDeadline(c.deadline()).
-		WithRetryPolicy(c.retryPolicy())
+		WithDeadline(deadline).
+		WithRetryPolicy(retryPolicy)
 
 	searchEnv, err := searchCall.DoWithRetry(ctx, nil)
 	if err != nil {

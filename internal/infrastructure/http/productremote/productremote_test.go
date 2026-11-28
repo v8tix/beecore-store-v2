@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"github.com/v8tix/beecore-eda/v2/config"
 
@@ -128,5 +129,40 @@ func TestFindPaginatedProducts_SearchError(t *testing.T) {
 	want := "downstream request failed with status 500: boom"
 	if err.Error() != want {
 		t.Fatalf("expected translated error %q, got %q", want, err.Error())
+	}
+}
+
+// TestFindPaginatedProducts_SurvivesSlowHybridSearch reproduces a live bug:
+// searching "ropa" against beecore-stores timed out with "service ... timeout
+// occurred". Root cause -- FindPaginatedProducts' count/search calls used the
+// "fast" profile's 1s deadline (c.deadline()/httpshared.Deadline, meant for
+// simple single-record lookups), but beecore-stores' hybrid search can call
+// OpenAI's embeddings API server-side, itself given a 10s "slow" budget (see
+// beecore-stores' OpenAIEmbeddingGenerator.Generate). A real hybrid search
+// taking longer than 1s but well under 10s was therefore cut off client-side
+// before the server-side call it was legitimately waiting on could finish.
+// This server sleeps 1.5s per call -- past the fast profile's 1s, comfortably
+// under the slow profile's 10s -- and must still succeed.
+func TestFindPaginatedProducts_SurvivesSlowHybridSearch(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(1500 * time.Millisecond)
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/products/search/count":
+			_, _ = w.Write([]byte(`{"search":"ropa","total":1}`))
+		case "/products/search":
+			_, _ = w.Write([]byte(`{"products":[{"id":"p1","name":"Camisa"}]}`))
+		default:
+			t.Errorf("unexpected path: %s", r.URL.Path)
+		}
+	}))
+	defer ts.Close()
+
+	got, err := newTestClient(ts.URL).FindPaginatedProducts(context.Background(), "ropa", 0, "tok")
+	if err != nil {
+		t.Fatalf("expected the slow profile's deadline to cover a 1.5s hybrid search, got error: %v", err)
+	}
+	if got.Total != 1 || len(got.Products) != 1 || got.Products[0].ID != "p1" {
+		t.Fatalf("unexpected page: %+v", got)
 	}
 }
