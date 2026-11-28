@@ -1,4 +1,4 @@
-{{define "page:title"}}Signup{{end}}
+{{define "page:title"}}Regístrate{{end}}
 {{define "page:main"}}
 <main class="main" id="top">
     <div class="container-fluid">
@@ -19,20 +19,20 @@
                                     <div class="z-1 position-relative"><a
                                             class="link-light mb-4 font-sans-serif fs-4 d-inline-block fw-bolder"
                                             href="../../../index.html">falcon</a>
-                                        <p class="opacity-75 text-white">With the power of Falcon, you can now focus
-                                            only on functionaries for your digital products, while leaving the UI design
-                                            on us!</p>
+                                        <p class="opacity-75 text-white">Con el poder de Falcon, ahora puedes enfocarte
+                                            solo en las funcionalidades de tus productos digitales, mientras nos dejas
+                                            a nosotros el diseño de la interfaz.</p>
                                     </div>
                                 </div>
                                 <div class="mt-3 mb-4 mt-md-4 mb-md-5" data-bs-theme="light">
-                                    <p class="pt-3 text-white">Have an account?<br><a
+                                    <p class="pt-3 text-white">¿Ya tienes una cuenta?<br><a
                                             class="btn btn-outline-light mt-2 px-4"
-                                            href="/login">Log In</a></p>
+                                            href="/login">Iniciar sesión</a></p>
                                 </div>
                             </div>
                             <div class="col-md-7 d-flex flex-center">
                                 <div class="p-4 p-md-5 flex-grow-1">
-                                    <h3>Register</h3>
+                                    <h3>Regístrate</h3>
                                     <form method="POST" action="/signup">
                                         <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
                                         <div class="mb-3">
@@ -47,7 +47,7 @@
                                                         {{end}}
                                                     </div>
                                                     {{else}}
-                                                    <label class="form-label" for="card-first-name">First Name*</label>
+                                                    <label class="form-label" for="card-first-name">Nombre*</label>
                                                     <input id="card-first-name" class="form-control" type="text" autocomplete="on"
                                                            name="FirstName" value="{{.Form.FirstName}}"/>
                                                     {{end}}
@@ -62,7 +62,7 @@
                                                         {{end}}
                                                     </div>
                                                     {{else}}
-                                                    <label class="form-label" for="card-last-name">Last Name*</label>
+                                                    <label class="form-label" for="card-last-name">Apellido*</label>
                                                     <input id="card-last-name" class="form-control" type="text" autocomplete="on"
                                                            name="LastName" value="{{.Form.LastName}}"/>
                                                     {{end}}
@@ -79,7 +79,7 @@
                                                 {{end}}
                                             </div>
                                             {{else}}
-                                            <label class="form-label" for="card-email">Email address*</label>
+                                            <label class="form-label" for="card-email">Correo electrónico*</label>
                                             <input id="card-email" class="form-control" type="email" autocomplete="on"
                                                    name="Email" value="{{.Form.Email}}"/>
                                             {{end}}
@@ -94,7 +94,7 @@
                                                 {{end}}
                                             </div>
                                             {{else}}
-                                            <label class="form-label" for="card-password">Password*</label>
+                                            <label class="form-label" for="card-password">Contraseña*</label>
                                             <input id="card-password" class="form-control" type="password" autocomplete="on"
                                                    name="Password" value="{{.Form.Password}}"/>
                                             {{end}}
@@ -109,7 +109,7 @@
                                                 {{end}}
                                             </div>
                                             {{else}}
-                                            <label class="form-label" for="card-confirm-password">Confirm Password*</label>
+                                            <label class="form-label" for="card-confirm-password">Confirmar contraseña*</label>
                                             <input id="card-confirm-password" class="form-control" type="password" autocomplete="on"
                                                    name="ConfirmPassword" value="{{.Form.ConfirmPassword}}"/>
                                             {{end}}
@@ -117,12 +117,12 @@
                                         <div class="form-check">
                                             <input class="form-check-input" type="checkbox"
                                                    id="card-register-checkbox"/>
-                                            <label class="form-label" for="card-register-checkbox">I accept the <a
-                                                    href="#!">terms </a>and <a href="#!">privacy policy</a></label>
+                                            <label class="form-label" for="card-register-checkbox">Acepto los <a
+                                                    href="#!">términos </a>y la <a href="#!">política de privacidad</a></label>
                                         </div>
                                         <div class="mb-3">
                                             <button class="btn btn-primary d-block w-100 mt-3" type="submit"
-                                                    name="submit">Register
+                                                    name="submit">Regístrate
                                             </button>
                                         </div>
                                     </form>

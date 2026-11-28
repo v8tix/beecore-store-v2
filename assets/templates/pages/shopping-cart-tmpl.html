@@ -1,4 +1,4 @@
-{{define "page:title"}}Cart{{end}}
+{{define "page:title"}}Carrito{{end}}
 {{define "page:main"}}
 <!-- ===============================================-->
 <!--    Main Content-->
@@ -52,7 +52,7 @@
                             <div class="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end py-0"
                                  aria-labelledby="navbarDropdownUser">
                                 <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                                    <a class="dropdown-item" href="/logout">Logout</a>
+                                    <a class="dropdown-item" href="/logout">Cerrar sesión</a>
                                 </div>
                             </div>
                         </li>
@@ -68,13 +68,13 @@
                                     <p class="mb-0 flex-1">{{.}}</p>
                                 </div>
                                 {{end}}
-                                <h5 class="mb-3 mb-md-0">Shopping Cart ({{.Form.BasketItems}} Items)</h5>
+                                <h5 class="mb-3 mb-md-0">Carrito de compras ({{.Form.BasketItems}} artículos)</h5>
                             </div>
                             <div class="col-md-auto">
                                 <a class="btn btn-sm btn-outline-secondary border-300 me-2 shadow-none"
                                    href="/search">
                                     <span class="fas fa-chevron-left me-1" data-fa-transform="shrink-4"></span>
-                                    Continue Shopping
+                                    Seguir comprando
                                 </a>
                             </div>
                         </div>
@@ -86,18 +86,18 @@
                             <div class="col-12">
                                 <h6 class="mb-0 text-white">
                                     <span class="fas fa-store me-2"></span>
-                                    Store: {{.Store.Name}}
+                                    Tienda: {{.Store.Name}}
                                 </h6>
                             </div>
                         </div>
                         
                         <!-- Products Header -->
                         <div class="row gx-x1 mx-0 bg-200 text-900 fs-10 fw-semi-bold">
-                            <div class="col-9 col-md-8 py-2 px-x1">Product</div>
+                            <div class="col-9 col-md-8 py-2 px-x1">Producto</div>
                             <div class="col-3 col-md-4 px-x1">
                                 <div class="row">
-                                    <div class="col-md-8 py-2 d-none d-md-block text-center">Quantity</div>
-                                    <div class="col-12 col-md-4 text-end py-2">Price</div>
+                                    <div class="col-md-8 py-2 d-none d-md-block text-center">Cantidad</div>
+                                    <div class="col-12 col-md-4 text-end py-2">Precio</div>
                                 </div>
                             </div>
                         </div>
@@ -136,7 +136,7 @@
                                                 </button>
                                                 <input class="form-control text-center px-2 input-spin-none"
                                                        type="number" min="1" value={{.Quantity}}
-                                                       aria-label="Quantity" style="width: 50px" readonly/>
+                                                       aria-label="Cantidad" style="width: 50px" readonly/>
                                                 <button class="btn btn-sm btn-outline-secondary border-300 px-2 shadow-none operation-button"
                                                         data-type="plus" data-method="POST"
                                                         data-url="/basket/add-item/{{.ID}}">+
@@ -160,15 +160,15 @@
                                     <div class="col-3 col-md-4 text-end text-700">${{printf "%.2f" .Subtotal}}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-9 col-md-8 text-end text-700">Taxes ({{.Taxes}}):</div>
+                                    <div class="col-9 col-md-8 text-end text-700">Impuestos ({{.Taxes}}):</div>
                                     <div class="col-3 col-md-4 text-end text-700">${{printf "%.2f" .TaxesAmount}}</div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-9 col-md-8 text-end text-700">Shipping:</div>
+                                    <div class="col-9 col-md-8 text-end text-700">Envío:</div>
                                     <div class="col-3 col-md-4 text-end text-700">${{printf "%.2f" .ShippingAmount}}</div>
                                 </div>
                                 <div class="row fw-bold border-top pt-2 mt-2">
-                                    <div class="col-9 col-md-8 text-end text-900">Store Total:</div>
+                                    <div class="col-9 col-md-8 text-end text-900">Total de la tienda:</div>
                                     <div class="col-3 col-md-4 text-end text-900">${{printf "%.2f" .Total}}</div>
                                 </div>
                             </div>
@@ -177,11 +177,11 @@
                         
                         <!-- Grand Total -->
                         <div class="row fw-bold gx-x1 mx-0 bg-300">
-                            <div class="col-9 col-md-8 py-3 px-x1 text-end text-900 fs-8">Grand Total</div>
+                            <div class="col-9 col-md-8 py-3 px-x1 text-end text-900 fs-8">Total general</div>
                             <div class="col px-0">
                                 <div class="row gx-x1 mx-0">
                                     <div class="col-md-8 py-3 px-x1 d-none d-md-block text-center">{{.Form.BasketItems}}
-                                        (items)
+                                        (artículos)
                                     </div>
                                     <div class="col-12 col-md-4 text-end py-3 px-x1 fs-7 text-primary">${{printf "%.2f" .Form.GrandTotal}}</div>
                                 </div>
@@ -192,7 +192,7 @@
                         <button class="btn btn-primary mt-3"
                                 type="submit"
                                 name="submit">
-                            Checkout
+                            Finalizar compra
                         </button>
                     </div>
                 </div>

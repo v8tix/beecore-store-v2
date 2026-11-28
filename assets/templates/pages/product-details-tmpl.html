@@ -1,4 +1,4 @@
-{{define "page:title"}}Product{{end}}
+{{define "page:title"}}Producto{{end}}
 {{define "page:main"}}
 <!-- ===============================================-->
 <!--    Main Content-->
@@ -51,15 +51,15 @@
                                  aria-labelledby="themeSwitchDropdown">
                                 <div class="bg-white dark__bg-1000 rounded-2 py-2">
                                     <button class="dropdown-item d-flex align-items-center gap-2" type="button"
-                                            value="light" data-theme-control="theme"><span class="fas fa-sun"></span>Light<span
+                                            value="light" data-theme-control="theme"><span class="fas fa-sun"></span>Claro<span
                                             class="fas fa-check dropdown-check-icon ms-auto text-600"></span></button>
                                     <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                             value="dark" data-theme-control="theme"><span class="fas fa-moon"
-                                                                                          data-fa-transform=""></span>Dark<span
+                                                                                          data-fa-transform=""></span>Oscuro<span
                                             class="fas fa-check dropdown-check-icon ms-auto text-600"></span></button>
                                     <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                             value="auto" data-theme-control="theme"><span class="fas fa-adjust"
-                                                                                          data-fa-transform=""></span>Auto<span
+                                                                                          data-fa-transform=""></span>Automático<span
                                             class="fas fa-check dropdown-check-icon ms-auto text-600"></span></button>
                                 </div>
                             </div>
@@ -84,7 +84,7 @@
                         <div class="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end py-0"
                              aria-labelledby="navbarDropdownUser">
                             <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                                <a class="dropdown-item" href="/logout">Logout</a>
+                                <a class="dropdown-item" href="/logout">Cerrar sesión</a>
                             </div>
                         </div>
                     </li>
@@ -111,14 +111,14 @@
                                 </span>
                                 {{end}}
                             </h4>
-                            <p class="fs-10 mb-1"><span>Shipping Cost: </span><strong>$5</strong></p>
-                            <p class="fs-10">Stock: <strong class="text-success">{{.Status}}</strong></p>
-                            <p class="fs-10"><span>Quantity: </span><strong>{{.Quantity}}</strong></p>
+                            <p class="fs-10 mb-1"><span>Costo de envío: </span><strong>$5</strong></p>
+                            <p class="fs-10">Existencias: <strong class="text-success">{{.Status}}</strong></p>
+                            <p class="fs-10"><span>Cantidad: </span><strong>{{.Quantity}}</strong></p>
                             <div class="row">
                                 <div class="col-auto px-2 px-md-3">
                                     <a class="btn btn-sm btn-primary" href="/search/add?item={{.ID}}">
                                         <span class="fas fa-cart-plus me-sm-2"></span>
-                                        <span class="d-none d-sm-inline-block">Add To Cart</span>
+                                        <span class="d-none d-sm-inline-block">Agregar al carrito</span>
                                     </a>
                                 </div>
                             </div>

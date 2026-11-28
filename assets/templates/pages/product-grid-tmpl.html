@@ -1,4 +1,4 @@
-{{define "page:title"}}Products{{end}}
+{{define "page:title"}}Productos{{end}}
 {{define "page:main"}}
 <!-- ===============================================-->
 <!--    Main Content-->
@@ -47,8 +47,8 @@
                                     {{end}}
                                     <input class="form-control search-input fuzzy-search"
                                            type="search"
-                                           placeholder="Search..."
-                                           aria-label="Search"
+                                           placeholder="Buscar..."
+                                           aria-label="Buscar"
                                            name="Search"
                                            value="{{.Form.Search}}"
                                     />
@@ -84,7 +84,7 @@
                             <div class="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end py-0"
                                  aria-labelledby="navbarDropdownUser">
                                 <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                                    <a class="dropdown-item" href="/logout">Logout</a>
+                                    <a class="dropdown-item" href="/logout">Cerrar sesión</a>
                                 </div>
                             </div>
                         </li>
@@ -120,8 +120,8 @@
                                                 <del class="ms-2 fs-10 text-500">${{.Price}}</del>
                                                 {{end}}
                                             </h5>
-                                            <p class="fs-10 mb-1">Shipping Cost: <strong>$5</strong></p>
-                                            <p class="fs-10 mb-1">Stock: <strong
+                                            <p class="fs-10 mb-1">Costo de envío: <strong>$5</strong></p>
+                                            <p class="fs-10 mb-1">Existencias: <strong
                                                     class="text-success">{{.Status}}</strong>
                                             </p>
                                         </div>
@@ -138,13 +138,13 @@
                                         <div>
                                             <a class="btn btn-sm btn-falcon-default me-2" href="/products/{{.ID}}"
                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                               title="View Product">
+                                               title="Ver producto">
                                                 <span class="far fa-eye"></span>
                                             </a>
                                             <a
                                                     class="btn btn-sm btn-falcon-default" href="/search/add?item={{.ID}}"
                                                     data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="Add to Cart">
+                                                    data-bs-placement="top" title="Agregar al carrito">
                                                 <span class="fas fa-cart-plus"></span>
                                             </a>
                                         </div>
@@ -163,7 +163,7 @@
                                role="button"
                                data-bs-toggle="tooltip"
                                data-bs-placement="top"
-                               title="Previous">
+                               title="Anterior">
                                 <span class="fas fa-chevron-left"></span>
                             </a>
                             {{else}}
@@ -172,7 +172,7 @@
                                role="button"
                                data-bs-toggle="tooltip"
                                data-bs-placement="top"
-                               title="Previous">
+                               title="Anterior">
                                 <span class="fas fa-chevron-left"></span>
                             </a>
                             {{end}}
@@ -186,7 +186,7 @@
                                role="button"
                                data-bs-toggle="tooltip"
                                data-bs-placement="top"
-                               title="Next">
+                               title="Siguiente">
                                 <span class="fas fa-chevron-right"></span>
                             </a>
                             {{else}}
@@ -195,7 +195,7 @@
                                role="button"
                                data-bs-toggle="tooltip"
                                data-bs-placement="top"
-                               title="Next">
+                               title="Siguiente">
                                 <span class="fas fa-chevron-right"></span>
                             </a>
                             {{end}}

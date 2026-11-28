@@ -27,7 +27,9 @@ import (
 //  1. ProcessPayment's handler never resolved the logged-in buyer's
 //     UserID, so the downstream beecore-payments call it now makes failed
 //     validation ("user_id: must be provided") on every real checkout —
-//     visibly, as a "Payment service is temporarily unavailable" banner
+//     visibly, as a "payment service unavailable" banner (JS: "El servicio
+//     de pago no está disponible temporalmente...", translated alongside
+//     the templates — see assets/static/js/payphone/checkout-payphone.js)
 //     the instant a shipping address was selected. This test's first
 //     assertion (PayPhone's widget becomes ready, not that banner) directly
 //     pins that regression.
@@ -149,11 +151,11 @@ func TestCheckoutPayPhone_CompletesPurchaseAndConfirmsOrder(t *testing.T) {
 		if err := eval(ctx, s, pageID, `() => document.body.innerText`, false, &bodyText); err != nil {
 			return false, err
 		}
-		if strings.Contains(bodyText, "Payment service is temporarily unavailable") {
+		if strings.Contains(bodyText, "El servicio de pago no está disponible") {
 			return false, fmt.Errorf("checkout surfaced the payment-service-unavailable banner -- " +
 				"ProcessPayment's downstream beecore-payments call is failing again")
 		}
-		return strings.Contains(bodyText, "PayPhone ready"), nil
+		return strings.Contains(bodyText, "PayPhone está listo"), nil
 	}); err != nil {
 		t.Fatalf("waiting for the PayPhone widget to become ready: %v", err)
 	}
@@ -228,7 +230,7 @@ func TestCheckoutPayPhone_CompletesPurchaseAndConfirmsOrder(t *testing.T) {
 	if err := eval(ctx, s, pageID, `() => document.body.innerText`, false, &confirmationText); err != nil {
 		t.Fatalf("reading the confirmation page's text: %v", err)
 	}
-	if !strings.Contains(confirmationText, "Your order has been placed successfully!") {
+	if !strings.Contains(confirmationText, "¡Tu pedido se ha realizado con éxito!") {
 		t.Fatalf("landed on /orders/confirm but its text doesn't contain the expected success message: %q", confirmationText)
 	}
 }

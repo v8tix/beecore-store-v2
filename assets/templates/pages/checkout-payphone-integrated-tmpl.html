@@ -1,4 +1,4 @@
-{{define "page:title"}}Checkout{{end}}
+{{define "page:title"}}Finalizar compra{{end}}
 {{define "page:main"}}
 <!-- ===============================================-->
 <!--    Main Content-->
@@ -55,17 +55,17 @@
                                     <div class="bg-white dark__bg-1000 rounded-2 py-2">
                                         <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                                 value="light" data-theme-control="theme"><span
-                                                class="fas fa-sun"></span>Light<span
+                                                class="fas fa-sun"></span>Claro<span
                                                 class="fas fa-check dropdown-check-icon ms-auto text-600"></span>
                                         </button>
                                         <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                                 value="dark" data-theme-control="theme"><span class="fas fa-moon"
-                                                                                              data-fa-transform=""></span>Dark<span
+                                                                                              data-fa-transform=""></span>Oscuro<span
                                                 class="fas fa-check dropdown-check-icon ms-auto text-600"></span>
                                         </button>
                                         <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                                 value="auto" data-theme-control="theme"><span class="fas fa-adjust"
-                                                                                              data-fa-transform=""></span>Auto<span
+                                                                                              data-fa-transform=""></span>Automático<span
                                                 class="fas fa-check dropdown-check-icon ms-auto text-600"></span>
                                         </button>
                                     </div>
@@ -83,7 +83,7 @@
                             <div class="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end py-0"
                                  aria-labelledby="navbarDropdownUser">
                                 <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                                    <a class="dropdown-item" href="/logout">Logout</a>
+                                    <a class="dropdown-item" href="/logout">Cerrar sesión</a>
                                 </div>
                             </div>
                         </li>
@@ -93,7 +93,7 @@
                     <div class="col-xl-4 order-xl-1">
                         <div class="card">
                             <div class="card-header bg-body-tertiary d-flex flex-between-center">
-                                <h5 class="mb-0">Order Summary</h5>
+                                <h5 class="mb-0">Resumen del pedido</h5>
                                 <a class="btn btn-falcon-default btn-sm text-600"
                                    href="/basket">
                                     <span class="fas fa-pencil-alt"></span>
@@ -120,11 +120,11 @@
                                         <th class="pe-0 text-end">${{printf "%.2f" .Form.BasketSubtotal}}</th>
                                     </tr>
                                     <tr class="border-bottom">
-                                        <th class="ps-0">Shipping</th>
+                                        <th class="ps-0">Envío</th>
                                         <th class="pe-0 text-end">${{printf "%.2f" .Form.Shipping}}</th>
                                     </tr>
                                     <tr class="border-bottom">
-                                        <th class="ps-0">Taxes ({{.Form.TaxesPercentage}}%)</th>
+                                        <th class="ps-0">Impuestos ({{.Form.TaxesPercentage}}%)</th>
                                         <th class="pe-0 text-end">${{printf "%.2f" .Form.Taxes}}</th>
                                     </tr>
                                     <tr>
@@ -134,7 +134,7 @@
                                 </table>
                             </div>
                             <div class="card-footer d-flex justify-content-between bg-body-tertiary">
-                                <div class="fw-semi-bold">Payable Total</div>
+                                <div class="fw-semi-bold">Total a pagar</div>
                                 <div class="fw-bold">${{printf "%.2f" .Form.Total}}</div>
                             </div>
                         </div>
@@ -144,10 +144,10 @@
                             <div class="card-header bg-body-tertiary">
                                 <div class="row flex-between-center">
                                     <div class="col-sm-auto">
-                                        <h5 class="mb-2 mb-sm-0">Your Shipping Address</h5>
+                                        <h5 class="mb-2 mb-sm-0">Tu dirección de envío</h5>
                                     </div>
                                     <div class="col-sm-auto"><a class="btn btn-falcon-default btn-sm" href="/addresses/new"><span
-                                            class="fas fa-plus me-2" data-fa-transform="shrink-2"></span>Add New Address
+                                            class="fas fa-plus me-2" data-fa-transform="shrink-2"></span>Agregar nueva dirección
                                     </a></div>
                                 </div>
                             </div>
@@ -180,7 +180,7 @@
                                                         <span class="d-block mb-0 pt-2">{{.Phone}}</span>
                                                     </span>
                                                 </span>
-                                            </label><a class="fs-10" href="/addresses/{{.ID}}">Edit</a>
+                                            </label><a class="fs-10" href="/addresses/{{.ID}}">Editar</a>
                                         </div>
                                     </div>
                                     {{end}}
@@ -189,20 +189,20 @@
                         </div>
                         <div class="card">
                             <div class="card-header bg-body-tertiary">
-                                <h5 class="mb-0">Payment Method</h5>
+                                <h5 class="mb-0">Método de pago</h5>
                             </div>
                             <div class="card-body">
                                 <!-- PayPhone Button Container -->
                                 <div id="payphone-container" class="mb-4">
                                     <div id="payphone-instruction-alert" class="alert alert-info border-0 d-flex align-items-center mb-3" role="alert">
                                         <div class="bg-info me-3 icon-item"><span class="fas fa-info-circle text-white fs-6"></span></div>
-                                        <p class="mb-0 flex-1">Please select a shipping address first, then click the PayPhone button to proceed with payment.</p>
+                                        <p class="mb-0 flex-1">Por favor selecciona primero una dirección de envío y luego haz clic en el botón de PayPhone para continuar con el pago.</p>
                                     </div>
                                     <div id="pp-button" class="text-center py-3">
                                         <!-- PayPhone button will be rendered here -->
                                     </div>
                                     <div id="payphone-status" class="text-center mt-2">
-                                        <small class="text-muted">PayPhone payment button will appear after selecting a shipping address</small>
+                                        <small class="text-muted">El botón de pago de PayPhone aparecerá después de seleccionar una dirección de envío</small>
                                     </div>
                                 </div>
 
@@ -213,23 +213,23 @@
                                                                  src="/static/img/icons/shield.png" alt=""
                                                                  width="60" height="60"/>
                                             <div class="flex-1">
-                                                <h5 class="mb-2">Buyer Protection</h5>
+                                                <h5 class="mb-2">Protección al comprador</h5>
                                                 <div class="form-check mb-0">
                                                     <input class="form-check-input" id="protection-option-1"
                                                            type="checkbox" checked="checked"/>
                                                     <label class="form-check-label mb-0" for="protection-option-1">
-                                                        <strong>Full Refund </strong>If you don't <br
-                                                            class="d-none d-md-block d-lg-none"/>receive your
-                                                        order</label>
+                                                        <strong>Reembolso total </strong>si no <br
+                                                            class="d-none d-md-block d-lg-none"/>recibes tu
+                                                        pedido</label>
                                                 </div>
                                                 <div class="form-check">
                                                     <input class="form-check-input" id="protection-option-2"
                                                            type="checkbox" checked="checked"/>
                                                     <label class="form-check-label mb-0" for="protection-option-2">
-                                                        <strong>Full or Partial Refund, </strong>If the product is
-                                                        not as described in details</label>
+                                                        <strong>Reembolso total o parcial, </strong>si el producto
+                                                        no coincide con lo descrito</label>
                                                 </div>
-                                                <a class="fs-10 ms-3 ps-2" href="#!">Learn More<span
+                                                <a class="fs-10 ms-3 ps-2" href="#!">Más información<span
                                                         class="fas fa-caret-right ms-1"
                                                         data-fa-transform="down-2">    </span></a>
                                             </div>
@@ -238,7 +238,7 @@
                                     </div>
                                     <div class="col-md-5 col-xl-12 col-xxl-5 ps-lg-4 ps-xl-2 ps-xxl-5 text-center text-md-start text-xl-center text-xxl-start">
                                         <div class="border-bottom border-dashed d-block d-md-none d-xl-block d-xxl-none my-4"></div>
-                                        <div class="fs-7 fw-semi-bold">All Total: <span
+                                        <div class="fs-7 fw-semi-bold">Total general: <span
                                                 class="text-primary">${{printf "%.2f" .Form.Total}}</span></div>
                                         
                                         <!-- Traditional Submit Button (for PayPal or fallback) - COMMENTED OUT -->
@@ -250,10 +250,10 @@
                                         
                                         <!-- PayPhone Instructions -->
                                         <div id="payphone-instructions" class="mt-3">
-                                            <p class="fs-10 mb-0">Select a shipping address and use the PayPhone button above to complete your payment securely.</p>
+                                            <p class="fs-10 mb-0">Selecciona una dirección de envío y usa el botón de PayPhone de arriba para completar tu pago de forma segura.</p>
                                         </div>
-                                        
-                                        <p class="fs-10 mt-3 mb-0">By proceeding with payment you agree to the <a href="#!">Terms &amp; Conditions</a></p>
+
+                                        <p class="fs-10 mt-3 mb-0">Al continuar con el pago aceptas los <a href="#!">Términos y condiciones</a></p>
                                     </div>
                                 </div>
                             </div>
