@@ -23,7 +23,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/redis/go-redis/v9 v9.23.0
 	github.com/stretchr/testify v1.12.1
-	github.com/v8tix/beecore-eda/v2 v2.1.0
+	github.com/v8tix/beecore-eda/v2 v2.2.0
 	github.com/v8tix/beecore-http v1.4.0
 	github.com/v8tix/jsonx v1.0.1
 	github.com/v8tix/kawa v1.0.5
