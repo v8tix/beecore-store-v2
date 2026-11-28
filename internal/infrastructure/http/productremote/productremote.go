@@ -24,7 +24,7 @@ func (c *Client) FindProduct(ctx context.Context, id, token string) (domain.Prod
 
 	env, err := call.DoWithRetry(ctx, nil)
 	if err != nil {
-		return domain.Product{}, err
+		return domain.Product{}, httpshared.TranslateHTTPError(err)
 	}
 
 	if env.Body == nil {
@@ -52,7 +52,7 @@ func (c *Client) FindPaginatedProducts(ctx context.Context, searchTerm string, p
 
 	countEnv, err := countCall.DoWithRetry(ctx, nil)
 	if err != nil {
-		return domain.ProductPage{}, err
+		return domain.ProductPage{}, httpshared.TranslateHTTPError(err)
 	}
 
 	var total int64
@@ -73,7 +73,7 @@ func (c *Client) FindPaginatedProducts(ctx context.Context, searchTerm string, p
 
 	searchEnv, err := searchCall.DoWithRetry(ctx, nil)
 	if err != nil {
-		return domain.ProductPage{}, err
+		return domain.ProductPage{}, httpshared.TranslateHTTPError(err)
 	}
 
 	result := domain.ProductPage{Total: total}

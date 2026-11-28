@@ -53,6 +53,10 @@ func TestFindProduct_Error(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error, got nil")
 	}
+	want := "downstream request failed with status 404: product not found"
+	if err.Error() != want {
+		t.Fatalf("expected translated error %q, got %q", want, err.Error())
+	}
 }
 
 func TestFindPaginatedProducts_Success(t *testing.T) {
@@ -98,6 +102,10 @@ func TestFindPaginatedProducts_CountError(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error, got nil")
 	}
+	want := "downstream request failed with status 500: boom"
+	if err.Error() != want {
+		t.Fatalf("expected translated error %q, got %q", want, err.Error())
+	}
 }
 
 func TestFindPaginatedProducts_SearchError(t *testing.T) {
@@ -116,5 +124,9 @@ func TestFindPaginatedProducts_SearchError(t *testing.T) {
 	_, err := newTestClient(ts.URL).FindPaginatedProducts(context.Background(), "widget", 0, "tok")
 	if err == nil {
 		t.Fatal("expected error, got nil")
+	}
+	want := "downstream request failed with status 500: boom"
+	if err.Error() != want {
+		t.Fatalf("expected translated error %q, got %q", want, err.Error())
 	}
 }
