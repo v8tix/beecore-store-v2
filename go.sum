@@ -150,8 +150,6 @@ github.com/v8tix/beecore-eda/v2 v2.1.0 h1:d7lFktii+YaOsSth154tMEbnN2KeWGjxPAckYN
 github.com/v8tix/beecore-eda/v2 v2.1.0/go.mod h1:N9XIaHkXaoKJY1olouomqcXXiyYGxMrcbxYxLkbHZBI=
 github.com/v8tix/beecore-hash-mod v1.0.4 h1:PP0aJVbgW7iJ6P4hQVjzPUEG7I2SPwwi1OsWCOJAobs=
 github.com/v8tix/beecore-hash-mod v1.0.4/go.mod h1:HvbEFcMsflaRzqqHIuvJ9JJgBgD20JZa9H4vRVo6UIc=
-github.com/v8tix/beecore-http v1.3.2 h1:p1Gg5G6Vgz9XtZI92DlN/z6sFCCygXHjs+uKq+Wtmn4=
-github.com/v8tix/beecore-http v1.3.2/go.mod h1:UdkqLwFvRSdMu2Keqw9ZVG7L5RZHpBzsJI9aB7ARuCc=
 github.com/v8tix/jsonx v1.0.1 h1:cWcNTRi4YITK2MgcoIZSb6nIhm/Yu+Rb8f9LUxGb7Gw=
 github.com/v8tix/jsonx v1.0.1/go.mod h1:24MTjuMwe21M2uR/6cDCGNpIZ875kIPmCQPe8RarWP4=
 github.com/v8tix/kawa v1.0.5 h1:KzcYv7QKQjIB1qddbKhWF8zc0cj0rvPB30K5Zj9KHzc=

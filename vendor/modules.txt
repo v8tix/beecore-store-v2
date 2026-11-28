@@ -366,12 +366,13 @@ github.com/v8tix/beecore-eda/v2/smtp
 # github.com/v8tix/beecore-hash-mod v1.0.4
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-hash-mod
-# github.com/v8tix/beecore-http v1.3.2
+# github.com/v8tix/beecore-http v1.3.2 => ../beecore-http
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-http/messages/baskets/v1
 github.com/v8tix/beecore-http/messages/common/v1
 github.com/v8tix/beecore-http/messages/orders/v1
 github.com/v8tix/beecore-http/messages/payments/v1
+github.com/v8tix/beecore-http/messages/payphone/v1/orders
 github.com/v8tix/beecore-http/messages/payphone/v1/orders/confirm
 github.com/v8tix/beecore-http/messages/stores/v1
 github.com/v8tix/beecore-http/messages/users/v1

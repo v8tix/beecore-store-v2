@@ -10,6 +10,8 @@ go 1.27.4
 
 //replace github.com/v8tix/beecore-http v0.1.0 => ../beecore-http
 
+replace github.com/v8tix/beecore-http v1.3.2 => ../beecore-http
+
 //replace github.com/v8tix/kawa v1.0.2 => ../../kawa
 
 require (
