@@ -5,11 +5,11 @@
             <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
             {{.AuthenticatedUser.Email}}
             &middot;
-            <button class="link">Logout</button>
+            <button class="link">Cerrar sesión</button>
         </form>
     {{else}}
-        <a href="/signup">Signup</a>
-        <a href="/login">Login</a>
+        <a href="/signup">Regístrate</a>
+        <a href="/login">Iniciar sesión</a>
     {{end}}
 </nav>
 {{end}}

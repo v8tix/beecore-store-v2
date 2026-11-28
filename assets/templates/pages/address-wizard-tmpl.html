@@ -1,4 +1,4 @@
-{{define "page:title"}}Address{{end}}
+{{define "page:title"}}Dirección{{end}}
 {{define "page:main"}}
 <main class="main" id="top">
     <div class="container" data-layout="container">
@@ -28,12 +28,12 @@
                                                     data-bs-toggle="tab" data-wizard-step="2"><span
                                     class="nav-item-circle-parent"><span class="nav-item-circle"><span
                                     class="fas fa-address-book"></span></span></span><span
-                                    class="d-none d-md-block mt-1 fs-10">Shipping</span></a></li>
+                                    class="d-none d-md-block mt-1 fs-10">Envío</span></a></li>
                             <li class="nav-item"><a class="nav-link fw-semi-bold" href="#bootstrap-wizard-tab3"
                                                     data-bs-toggle="tab" data-wizard-step="3"><span
                                     class="nav-item-circle-parent"><span class="nav-item-circle"><span
                                     class="fas fa-thumbs-up"></span></span></span><span
-                                    class="d-none d-md-block mt-1 fs-10">Done</span></a></li>
+                                    class="d-none d-md-block mt-1 fs-10">Listo</span></a></li>
                         </ul>
                     </div>
                     <div class="card-body py-4" id="wizard-controller">
@@ -45,14 +45,14 @@
                                  aria-labelledby="bootstrap-wizard-tab2" id="bootstrap-wizard-tab2">
                                 <div class="card mb-3">
                                     <div class="card-header">
-                                        <h5 class="mb-0">Shipping Information</h5>
+                                        <h5 class="mb-0">Información de envío</h5>
                                     </div>
                                     <div class="card-body bg-body-tertiary">
                                         <form class="row g-3" novalidate="novalidate" id="account-update" method="POST"
                                               action="/user/create/address">
                                             <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
                                             <div class="col-lg-6">
-                                                <label class="form-label" for="country">Country*</label>
+                                                <label class="form-label" for="country">País*</label>
                                                 {{with .Form.Validator.FieldErrors.Country}}
                                                 <div><small class="text-danger">{{.}}</small></div>
                                                 {{end}}
@@ -63,7 +63,7 @@
                                                 </select>
                                                 {{else}}
                                                 <select class="form-select" id="country" name="Country">
-                                                    <option>Select Country</option>
+                                                    <option>Selecciona un país</option>
                                                     <option value="Ecuador">Ecuador</option>
                                                 </select>
                                                 {{end}}
@@ -78,7 +78,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="state">State*</label>
+                                                <label class="form-label" for="state">Provincia*</label>
                                                 <input id="state" class="form-control" type="text" autocomplete="on"
                                                        name="State" value="{{.Form.State}}"/>
                                                 {{end}}
@@ -93,7 +93,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="city">City*</label>
+                                                <label class="form-label" for="city">Ciudad*</label>
                                                 <input id="city" class="form-control" type="text" autocomplete="on"
                                                        name="City" value="{{.Form.City}}"/>
                                                 {{end}}
@@ -108,7 +108,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="zip">ZIP*</label>
+                                                <label class="form-label" for="zip">Código Postal*</label>
                                                 <input id="zip" class="form-control" type="text" autocomplete="on"
                                                        name="ZIP" value="{{.Form.ZIP}}"/>
                                                 {{end}}
@@ -124,7 +124,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="main-address">Main Address*</label>
+                                                <label class="form-label" for="main-address">Dirección principal*</label>
                                                 <input id="main-address" class="form-control" type="text"
                                                        autocomplete="on"
                                                        name="MainAddress" value="{{.Form.MainAddress}}"/>
@@ -142,8 +142,8 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="secondary-address">Secondary
-                                                    Address*</label>
+                                                <label class="form-label" for="secondary-address">Dirección
+                                                    secundaria*</label>
                                                 <input id="secondary-address" class="form-control" type="text"
                                                        autocomplete="on"
                                                        name="SecondaryAddress" value="{{.Form.SecondaryAddress}}"/>
@@ -160,7 +160,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="numeration">Numeration*</label>
+                                                <label class="form-label" for="numeration">Numeración*</label>
                                                 <input id="numeration" class="form-control" type="text"
                                                        autocomplete="on"
                                                        name="Numeration" value="{{.Form.Numeration}}"/>
@@ -184,8 +184,8 @@
                                                     </div>
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="phone-number">Recipient Phone
-                                                    Number*</label>
+                                                <label class="form-label" for="phone-number">Número de teléfono
+                                                    del destinatario*</label>
                                                 <div class="input-group mb-3">
                                                     <span class="input-group-text" id="phone-code">+593</span>
                                                     <input id="phone-number"
@@ -198,7 +198,7 @@
                                                 {{end}}
                                             </div>
                                             <div class="col-12 d-flex justify-content-end">
-                                                <button class="btn btn-primary" name="submit" type="submit">Submit
+                                                <button class="btn btn-primary" name="submit" type="submit">Enviar
                                                 </button>
                                             </div>
                                         </form>

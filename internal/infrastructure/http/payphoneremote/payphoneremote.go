@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/v8tix/beecore-http/messages/payphone/v1/orders"
 	"github.com/v8tix/beecore-http/messages/payphone/v1/orders/confirm"
 	"github.com/v8tix/kawa"
 
@@ -77,34 +78,11 @@ const referenceMaxLength = 100
 // description.
 const descriptionMaxLength = 255
 
-// payPhoneProduct is a single line item as PayPhone's wire order format
-// expects it, mirroring model.PayPhoneProduct in the source repo.
-type payPhoneProduct struct {
-	Name        string  `json:"name"`
-	Description string  `json:"description"`
-	Price       float64 `json:"price"`
-	Quantity    int     `json:"quantity"`
-	Tax         float64 `json:"tax,omitempty"`
-	Discount    float64 `json:"discount,omitempty"`
-}
-
-// payPhoneOrderRequest is PayPhone's wire order format, mirroring
-// model.PayPhoneOrderRequest in the source repo. ProcessPayment never
-// actually sends this over HTTP (PayPhone's JS widget does that
-// client-side) — it's built and validated here purely so
-// PaymentResult.Metadata carries exactly what the source repo audited,
-// and so ValidatePayPhoneOrder's checks (see validatePayPhoneOrder below)
-// run before the checkout page ever reaches PayPhone's widget.
-type payPhoneOrderRequest struct {
-	ClientTransactionID string            `json:"clientTransactionId"`
-	Products            []payPhoneProduct `json:"products"`
-	Amount              float64           `json:"amount"`
-	Tax                 float64           `json:"tax"`
-	Service             float64           `json:"service"`
-	Tip                 float64           `json:"tip"`
-	Currency            string            `json:"currency"`
-	Reference           string            `json:"reference,omitempty"`
-}
+// ProcessPayment never actually sends orders.PayPhoneOrder over HTTP
+// (PayPhone's JS widget does that client-side) — it's built and validated
+// here purely so PaymentResult.Metadata carries exactly what the source
+// repo audited, and so validatePayPhoneOrder's checks below run before the
+// checkout page ever reaches PayPhone's widget.
 
 // ProcessPayment mirrors PayPhoneRepositoryStrategy.ProcessPayment: it
 // validates req, transforms its financial breakdown into PayPhone's wire
@@ -316,7 +294,7 @@ func hasAnyProduct(financials domain.Financials) bool {
 //     branch rather than porting unreachable code.
 //   - Description falls back to "Product from {storeName}" when empty,
 //     then truncates to 255 chars (252 + "...") — same as the source.
-func transformProduct(product domain.BasketProduct, taxRate float64, storeName string) payPhoneProduct {
+func transformProduct(product domain.BasketProduct, taxRate float64, storeName string) orders.PayPhoneProduct {
 	price := product.Price
 	if price == 0 && product.Quantity > 0 {
 		price = product.Subtotal / float64(product.Quantity)
@@ -332,7 +310,7 @@ func transformProduct(product domain.BasketProduct, taxRate float64, storeName s
 		description = description[:descriptionMaxLength-3] + "..."
 	}
 
-	return payPhoneProduct{
+	return orders.PayPhoneProduct{
 		Name:        product.Name,
 		Description: description,
 		Price:       price,
@@ -357,8 +335,8 @@ func transformProduct(product domain.BasketProduct, taxRate float64, storeName s
 //     empty, same net effect as the source's
 //     NewPayPhoneTransformer(order.Financials.Currency, ...) constructor
 //     call (itself passed the same value being transformed).
-func transformOrder(req domain.PaymentRequest, taxRate float64) payPhoneOrderRequest {
-	var products []payPhoneProduct
+func transformOrder(req domain.PaymentRequest, taxRate float64) orders.PayPhoneOrder {
+	var products []orders.PayPhoneProduct
 	var names []string
 
 	for _, item := range req.Financials.Items {
@@ -373,7 +351,7 @@ func transformOrder(req domain.PaymentRequest, taxRate float64) payPhoneOrderReq
 		currency = defaultCurrency
 	}
 
-	return payPhoneOrderRequest{
+	return orders.PayPhoneOrder{
 		ClientTransactionID: req.OrderID,
 		Products:            products,
 		Amount:              req.Financials.Subtotal,
@@ -434,7 +412,7 @@ func generateReference(orderID string, productNames []string) string {
 
 // validatePayPhoneOrder mirrors dto.ValidatePayPhoneOrder in the source
 // repo exactly.
-func validatePayPhoneOrder(order payPhoneOrderRequest) error {
+func validatePayPhoneOrder(order orders.PayPhoneOrder) error {
 	if order.ClientTransactionID == "" {
 		return errors.New("client transaction ID is required")
 	}
@@ -458,7 +436,7 @@ func validatePayPhoneOrder(order payPhoneOrderRequest) error {
 
 // validatePayPhoneProduct mirrors dto.validatePayPhoneProduct in the
 // source repo exactly.
-func validatePayPhoneProduct(product payPhoneProduct) error {
+func validatePayPhoneProduct(product orders.PayPhoneProduct) error {
 	if product.Name == "" {
 		return errors.New("product name is required")
 	}

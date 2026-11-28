@@ -22,7 +22,7 @@ function validateShippingAddress() {
             instructionAlert.classList.add('d-none');
         }
         if (statusDiv) {
-            statusDiv.innerHTML = '<small class="text-info">✓ Shipping address selected. Creating payment record...</small>';
+            statusDiv.innerHTML = '<small class="text-info">✓ Dirección de envío seleccionada. Creando registro de pago...</small>';
         }
         
         // Create payment record first, then initialize PayPhone after success
@@ -40,7 +40,7 @@ function validateShippingAddress() {
             instructionAlert.classList.remove('d-none');
         }
         if (statusDiv) {
-            statusDiv.innerHTML = '<small class="text-muted">PayPhone payment button will appear after selecting a shipping address</small>';
+            statusDiv.innerHTML = '<small class="text-muted">El botón de pago de PayPhone aparecerá después de seleccionar una dirección de envío</small>';
         }
         if (ppButton) {
             ppButton.innerHTML = '';
@@ -99,7 +99,7 @@ function createPaymentRecord(shippingAddress) {
         })
         .then(data => {
             if (statusDiv) {
-                statusDiv.innerHTML = '<small class="text-success">✓ Payment record created. Initializing PayPhone...</small>';
+                statusDiv.innerHTML = '<small class="text-success">✓ Registro de pago creado. Inicializando PayPhone...</small>';
             }
             // Now initialize PayPhone since payment record exists
             initializePayPhone();
@@ -116,11 +116,11 @@ function createPaymentRecord(shippingAddress) {
             
             // If it's a technical HTTP error, make it more user-friendly
             if (error.message.includes('HTTP error! status: 500')) {
-                displayMessage = 'Payment service is temporarily unavailable. Please try again in a few moments.';
+                displayMessage = 'El servicio de pago no está disponible temporalmente. Por favor, inténtalo de nuevo en unos momentos.';
             } else if (error.message.includes('HTTP error! status: 4')) {
-                displayMessage = 'There was an issue with your payment request. Please check your information and try again.';
+                displayMessage = 'Hubo un problema con tu solicitud de pago. Por favor, verifica tu información e inténtalo de nuevo.';
             } else if (error.message.includes('HTTP error! status:')) {
-                displayMessage = 'Payment service is currently unavailable. Please try again later.';
+                displayMessage = 'El servicio de pago no está disponible en este momento. Por favor, inténtalo más tarde.';
             }
             
             if (statusDiv) {
@@ -181,7 +181,7 @@ function initializePayPhone() {
         console.error('PayPhone configuration not available');
         const statusDiv = document.getElementById('payphone-status');
         if (statusDiv) {
-            statusDiv.innerHTML = '<small class="text-danger">⚠ PayPhone configuration error</small>';
+            statusDiv.innerHTML = '<small class="text-danger">⚠ Error de configuración de PayPhone</small>';
         }
         return;
     }
@@ -190,7 +190,7 @@ function initializePayPhone() {
     
     const statusDiv = document.getElementById('payphone-status');
     if (statusDiv) {
-        statusDiv.innerHTML = '<small class="text-info">Loading PayPhone payment button...</small>';
+        statusDiv.innerHTML = '<small class="text-info">Cargando botón de pago de PayPhone...</small>';
     }
     
     try {
@@ -223,14 +223,14 @@ function initializePayPhone() {
         }).render('pp-button');
         
         if (statusDiv) {
-            statusDiv.innerHTML = '<small class="text-success">✓ PayPhone ready! Click the button above to pay securely.</small>';
+            statusDiv.innerHTML = '<small class="text-success">✓ ¡PayPhone está listo! Haz clic en el botón de arriba para pagar de forma segura.</small>';
         }
         payphoneInitialized = true;
         
     } catch (error) {
         console.error('PayPhone initialization error:', error);
         if (statusDiv) {
-            statusDiv.innerHTML = '<small class="text-danger">⚠ PayPhone initialization failed. Please try again.</small>';
+            statusDiv.innerHTML = '<small class="text-danger">⚠ Error al inicializar PayPhone. Por favor, inténtalo de nuevo.</small>';
         }
     }
 }

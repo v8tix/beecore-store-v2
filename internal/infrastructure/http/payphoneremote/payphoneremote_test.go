@@ -21,6 +21,7 @@ import (
 	"testing"
 
 	"github.com/v8tix/beecore-eda/v2/config"
+	"github.com/v8tix/beecore-http/messages/payphone/v1/orders"
 
 	"github.com/v8tix/beecore-store-v2/internal/core/domain"
 )
@@ -92,7 +93,7 @@ func TestProcessPayment_Success(t *testing.T) {
 		t.Errorf("CancelURL = %q", got.CancelURL)
 	}
 
-	order, ok := got.Metadata["payphoneOrder"].(payPhoneOrderRequest)
+	order, ok := got.Metadata["payphoneOrder"].(orders.PayPhoneOrder)
 	if !ok {
 		t.Fatalf("Metadata[payphoneOrder] missing or wrong type: %+v", got.Metadata)
 	}
@@ -371,32 +372,32 @@ func containsSuffix(s, suffix string) bool {
 func TestValidatePayPhoneOrder(t *testing.T) {
 	tests := []struct {
 		name    string
-		order   payPhoneOrderRequest
+		order   orders.PayPhoneOrder
 		wantErr bool
 	}{
 		{
 			name:    "missing client transaction id",
-			order:   payPhoneOrderRequest{Products: []payPhoneProduct{{Name: "x", Price: 1, Quantity: 1}}, Amount: 1},
+			order:   orders.PayPhoneOrder{Products: []orders.PayPhoneProduct{{Name: "x", Price: 1, Quantity: 1}}, Amount: 1},
 			wantErr: true,
 		},
 		{
 			name:    "no products",
-			order:   payPhoneOrderRequest{ClientTransactionID: "ctx-1", Amount: 1},
+			order:   orders.PayPhoneOrder{ClientTransactionID: "ctx-1", Amount: 1},
 			wantErr: true,
 		},
 		{
 			name:    "zero amount",
-			order:   payPhoneOrderRequest{ClientTransactionID: "ctx-1", Products: []payPhoneProduct{{Name: "x", Price: 1, Quantity: 1}}},
+			order:   orders.PayPhoneOrder{ClientTransactionID: "ctx-1", Products: []orders.PayPhoneProduct{{Name: "x", Price: 1, Quantity: 1}}},
 			wantErr: true,
 		},
 		{
 			name:    "invalid product",
-			order:   payPhoneOrderRequest{ClientTransactionID: "ctx-1", Amount: 1, Products: []payPhoneProduct{{Name: "", Price: 1, Quantity: 1}}},
+			order:   orders.PayPhoneOrder{ClientTransactionID: "ctx-1", Amount: 1, Products: []orders.PayPhoneProduct{{Name: "", Price: 1, Quantity: 1}}},
 			wantErr: true,
 		},
 		{
 			name:    "valid",
-			order:   payPhoneOrderRequest{ClientTransactionID: "ctx-1", Amount: 1, Products: []payPhoneProduct{{Name: "x", Price: 1, Quantity: 1}}},
+			order:   orders.PayPhoneOrder{ClientTransactionID: "ctx-1", Amount: 1, Products: []orders.PayPhoneProduct{{Name: "x", Price: 1, Quantity: 1}}},
 			wantErr: false,
 		},
 	}

@@ -1,4 +1,4 @@
-{{define "page:title"}}My Orders{{end}}
+{{define "page:title"}}Mis pedidos{{end}}
 {{define "page:main"}}
 <!-- ===============================================-->
 <!--    Main Content-->
@@ -53,17 +53,17 @@
                                 <div class="bg-white dark__bg-1000 rounded-2 py-2">
                                     <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                             value="light" data-theme-control="theme"><span
-                                            class="fas fa-sun"></span>Light<span
+                                            class="fas fa-sun"></span>Claro<span
                                             class="fas fa-check dropdown-check-icon ms-auto text-600"></span>
                                     </button>
                                     <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                             value="dark" data-theme-control="theme"><span class="fas fa-moon"
-                                                                                          data-fa-transform=""></span>Dark<span
+                                                                                          data-fa-transform=""></span>Oscuro<span
                                             class="fas fa-check dropdown-check-icon ms-auto text-600"></span>
                                     </button>
                                     <button class="dropdown-item d-flex align-items-center gap-2" type="button"
                                             value="auto" data-theme-control="theme"><span class="fas fa-adjust"
-                                                                                          data-fa-transform=""></span>Auto<span
+                                                                                          data-fa-transform=""></span>Automático<span
                                             class="fas fa-check dropdown-check-icon ms-auto text-600"></span>
                                     </button>
                                 </div>
@@ -81,7 +81,7 @@
                         <div class="dropdown-menu dropdown-caret dropdown-caret dropdown-menu-end py-0"
                              aria-labelledby="navbarDropdownUser">
                             <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                                <a class="dropdown-item" href="/logout">Logout</a>
+                                <a class="dropdown-item" href="/logout">Cerrar sesión</a>
                             </div>
                         </div>
                     </li>
@@ -93,11 +93,11 @@
                 <div class="card-header">
                     <div class="row flex-between-center">
                         <div class="col-4 col-sm-auto d-flex align-items-center pe-0">
-                            <h5 class="fs-9 mb-0 text-nowrap py-2 py-xl-0">My Orders</h5>
+                            <h5 class="fs-9 mb-0 text-nowrap py-2 py-xl-0">Mis pedidos</h5>
                         </div>
                         <div class="col-8 col-sm-auto ms-auto text-end ps-0">
                             <div id="orders-actions">
-                                <a class="btn btn-falcon-default btn-sm" href="/search"><span class="fas fa-shopping-cart" data-fa-transform="shrink-3 down-2"></span><span class="d-none d-sm-inline-block ms-1">Continue Shopping</span></a>
+                                <a class="btn btn-falcon-default btn-sm" href="/search"><span class="fas fa-shopping-cart" data-fa-transform="shrink-3 down-2"></span><span class="d-none d-sm-inline-block ms-1">Seguir comprando</span></a>
                             </div>
                         </div>
                     </div>
@@ -108,11 +108,11 @@
                         <table class="table table-sm table-striped fs-10 mb-0 overflow-hidden">
                             <thead class="bg-200">
                                 <tr>
-                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="order">Order</th>
-                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap pe-7" data-sort="date">Date</th>
-                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="items">Items</th>
-                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap text-center" data-sort="status">Status</th>
-                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap text-end" data-sort="amount">Amount</th>
+                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="order">Pedido</th>
+                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap pe-7" data-sort="date">Fecha</th>
+                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap" data-sort="items">Artículos</th>
+                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap text-center" data-sort="status">Estado</th>
+                                    <th class="text-900 sort pe-1 align-middle white-space-nowrap text-end" data-sort="amount">Monto</th>
                                     <th class="no-sort"></th>
                                 </tr>
                             </thead>
@@ -121,21 +121,21 @@
                                 <tr class="btn-reveal-trigger">
                                     <td class="order py-2 align-middle white-space-nowrap">
                                         <strong>#{{.OrderID}}</strong>
-                                        <br/><small class="text-500">Payment: {{.PaymentID}}</small>
+                                        <br/><small class="text-500">Pago: {{.PaymentID}}</small>
                                     </td>
                                     <td class="date py-2 align-middle">{{.UpdatedAt}}</td>
-                                    <td class="items py-2 align-middle white-space-nowrap">{{.ItemCount}} item(s)</td>
+                                    <td class="items py-2 align-middle white-space-nowrap">{{.ItemCount}} artículo(s)</td>
                                     <td class="status py-2 align-middle text-center fs-9 white-space-nowrap">
                                         {{if eq .Status "CONFIRMED"}}
-                                        <span class="badge badge rounded-pill d-block badge-subtle-success">Completed<span class="ms-1 fas fa-check" data-fa-transform="shrink-2"></span></span>
+                                        <span class="badge badge rounded-pill d-block badge-subtle-success">Completado<span class="ms-1 fas fa-check" data-fa-transform="shrink-2"></span></span>
                                         {{else if eq .Status "PENDING"}}
-                                        <span class="badge badge rounded-pill d-block badge-subtle-warning">Pending<span class="ms-1 fas fa-stream" data-fa-transform="shrink-2"></span></span>
+                                        <span class="badge badge rounded-pill d-block badge-subtle-warning">Pendiente<span class="ms-1 fas fa-stream" data-fa-transform="shrink-2"></span></span>
                                         {{else if eq .Status "CANCELED"}}
-                                        <span class="badge badge rounded-pill d-block badge-subtle-secondary">Canceled<span class="ms-1 fas fa-ban" data-fa-transform="shrink-2"></span></span>
+                                        <span class="badge badge rounded-pill d-block badge-subtle-secondary">Cancelado<span class="ms-1 fas fa-ban" data-fa-transform="shrink-2"></span></span>
                                         {{else if eq .Status "FAILED"}}
-                                        <span class="badge badge rounded-pill d-block badge-subtle-danger">Failed<span class="ms-1 fas fa-times" data-fa-transform="shrink-2"></span></span>
+                                        <span class="badge badge rounded-pill d-block badge-subtle-danger">Fallido<span class="ms-1 fas fa-times" data-fa-transform="shrink-2"></span></span>
                                         {{else}}
-                                        <span class="badge badge rounded-pill d-block badge-subtle-primary">Processing<span class="ms-1 fas fa-redo" data-fa-transform="shrink-2"></span></span>
+                                        <span class="badge badge rounded-pill d-block badge-subtle-primary">Procesando<span class="ms-1 fas fa-redo" data-fa-transform="shrink-2"></span></span>
                                         {{end}}
                                     </td>
                                     <td class="amount py-2 align-middle text-end fs-9 fw-medium">${{printf "%.2f" .Amount}}</td>
@@ -144,7 +144,7 @@
                                             <button class="btn btn-link text-600 btn-sm dropdown-toggle btn-reveal" type="button" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><span class="fas fa-ellipsis-h fs-10"></span></button>
                                             <div class="dropdown-menu dropdown-menu-end border py-0">
                                                 <div class="py-2">
-                                                    <a class="dropdown-item" href="#!">View Details</a>
+                                                    <a class="dropdown-item" href="#!">Ver detalles</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -159,18 +159,18 @@
                         <div class="mb-3">
                             <span class="fas fa-shopping-bag fa-3x text-300"></span>
                         </div>
-                        <h5 class="text-800">No orders yet</h5>
-                        <p class="text-500">Start shopping to see your orders here</p>
-                        <a class="btn btn-primary btn-sm mt-3" href="/search">Browse Products</a>
+                        <h5 class="text-800">Aún no tienes pedidos</h5>
+                        <p class="text-500">Comienza a comprar para ver tus pedidos aquí</p>
+                        <a class="btn btn-primary btn-sm mt-3" href="/search">Explorar productos</a>
                     </div>
                     {{end}}
                 </div>
                 {{if .Form.Orders}}
                 <div class="card-footer">
                     <div class="d-flex align-items-center justify-content-center">
-                        <button class="btn btn-sm btn-falcon-default me-1" type="button" title="Previous" data-list-pagination="prev"><span class="fas fa-chevron-left"></span></button>
+                        <button class="btn btn-sm btn-falcon-default me-1" type="button" title="Anterior" data-list-pagination="prev"><span class="fas fa-chevron-left"></span></button>
                         <ul class="pagination mb-0"></ul>
-                        <button class="btn btn-sm btn-falcon-default ms-1" type="button" title="Next" data-list-pagination="next"><span class="fas fa-chevron-right"></span></button>
+                        <button class="btn btn-sm btn-falcon-default ms-1" type="button" title="Siguiente" data-list-pagination="next"><span class="fas fa-chevron-right"></span></button>
                     </div>
                 </div>
                 {{end}}

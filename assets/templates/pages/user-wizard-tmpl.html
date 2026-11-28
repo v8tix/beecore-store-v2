@@ -1,4 +1,4 @@
-{{define "page:title"}}Wizard{{end}}
+{{define "page:title"}}Asistente{{end}}
 {{define "page:main"}}
 <main class="main" id="top">
     <div class="container" data-layout="container">
@@ -24,12 +24,12 @@
                                                     data-bs-toggle="tab" data-wizard-step="2"><span
                                     class="nav-item-circle-parent"><span class="nav-item-circle"><span
                                     class="fas fa-address-book"></span></span></span><span
-                                    class="d-none d-md-block mt-1 fs-10">Shipping</span></a></li>
+                                    class="d-none d-md-block mt-1 fs-10">Envío</span></a></li>
                             <li class="nav-item"><a class="nav-link fw-semi-bold" href="#bootstrap-wizard-tab3"
                                                     data-bs-toggle="tab" data-wizard-step="3"><span
                                     class="nav-item-circle-parent"><span class="nav-item-circle"><span
                                     class="fas fa-thumbs-up"></span></span></span><span
-                                    class="d-none d-md-block mt-1 fs-10">Done</span></a></li>
+                                    class="d-none d-md-block mt-1 fs-10">Listo</span></a></li>
                         </ul>
                     </div>
                     <div class="card-body py-4" id="wizard-controller">
@@ -37,7 +37,7 @@
                             <div class="tab-pane active px-sm-3 px-md-5" role="tabpanel" aria-labelledby="bootstrap-wizard-tab1" id="bootstrap-wizard-tab1">
                                 <div class="card mb-3">
                                     <div class="card-header">
-                                        <h5 class="mb-0">Profile Information</h5>
+                                        <h5 class="mb-0">Información de perfil</h5>
                                     </div>
                                     <div class="card-body bg-body-tertiary">
                                         <form class="row g-3" novalidate="novalidate" id="account-update" method="POST" action="/user/update">
@@ -52,7 +52,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="in">Identification Number*</label>
+                                                <label class="form-label" for="in">Número de identificación*</label>
                                                 <input id="in" class="form-control" type="text" autocomplete="on"
                                                        name="IN" value="{{.Form.IN}}"/>
                                                 {{end}}
@@ -73,7 +73,7 @@
                                                     </div>
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="phone-number">Phone Number*</label>
+                                                <label class="form-label" for="phone-number">Número de teléfono*</label>
                                                 <div class="input-group mb-3">
                                                     <span class="input-group-text" id="phone-code">+593</span>
                                                     <input id="phone-number" class="form-control" type="tel"
@@ -95,7 +95,7 @@
                                                     {{end}}
                                                 </div>
                                                 {{else}}
-                                                <label class="form-label" for="birthday">Birthday*</label>
+                                                <label class="form-label" for="birthday">Fecha de nacimiento*</label>
                                                 <input id="birthday" class="form-control datetimepicker" type="text"
                                                        autocomplete="on"
                                                        name="Birthday" value="{{.Form.Birthday}}"
@@ -103,7 +103,7 @@
                                                 {{end}}
                                             </div>
                                             <div class="col-12 d-flex justify-content-end">
-                                                <button class="btn btn-primary" name="submit" type="submit">Update</button>
+                                                <button class="btn btn-primary" name="submit" type="submit">Actualizar</button>
                                             </div>
                                         </form>
                                     </div>

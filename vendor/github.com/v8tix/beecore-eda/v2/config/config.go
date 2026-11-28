@@ -324,6 +324,34 @@ type SMTP struct {
 	init     OnceWithErr
 }
 
+// OpenAI holds OpenAI API configuration for generating text embeddings.
+// Credential-only, like Payphone below — a per-request API key, not a
+// persistent connection — so it has no lazy-initialized client or Service
+// entry; callers read these fields directly.
+type OpenAI struct {
+	APIKey  string `json:"api_key,omitempty"`
+	Model   string `json:"model,omitempty"`    // default: "text-embedding-3-small"
+	BaseURL string `json:"base_url,omitempty"` // default: "https://api.openai.com/v1"
+}
+
+// GetModel returns the configured embedding model, defaulting to text-embedding-3-small.
+func (o *OpenAI) GetModel() string {
+	if o.Model == "" {
+		return "text-embedding-3-small"
+	}
+
+	return o.Model
+}
+
+// GetBaseURL returns the configured API base URL, defaulting to OpenAI's public endpoint.
+func (o *OpenAI) GetBaseURL() string {
+	if o.BaseURL == "" {
+		return "https://api.openai.com/v1"
+	}
+
+	return o.BaseURL
+}
+
 // Payphone holds Payphone payment-gateway configuration.
 type Payphone struct {
 	Token       string `json:"token,omitempty"`
@@ -459,6 +487,7 @@ type Cfg struct {
 	CloudStorage       CloudStorage       `json:"cloud_storage"`
 	Session            Session            `json:"session"`
 	Worker             Worker             `json:"worker"`
+	OpenAI             OpenAI             `json:"openai"`
 	Payphone           Payphone           `json:"payphone"`
 	BusinessParameters BusinessParameters `json:"business_parameters"`
 	Outbox             OutboxPartition    `json:"outbox"`
