@@ -4,7 +4,7 @@ go 1.27.4
 
 //replace github.com/v8tix/beecore-eda v1.2.0 => ../beecore-eda
 
-replace github.com/v8tix/beecore-eda/v2 v2.0.3 => ../beecore-eda
+//replace github.com/v8tix/beecore-eda/v2 v2.0.3 => ../beecore-eda
 
 //replace github.com/v8tix/beecore-auth-v3-mod v1.0.5 => ../beecore-auth-v3-mod
 
@@ -21,7 +21,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/redis/go-redis/v9 v9.23.0
 	github.com/stretchr/testify v1.12.1
-	github.com/v8tix/beecore-eda/v2 v2.0.3
+	github.com/v8tix/beecore-eda/v2 v2.1.0
 	github.com/v8tix/beecore-http v1.3.2
 	github.com/v8tix/jsonx v1.0.1
 	github.com/v8tix/kawa v1.0.5

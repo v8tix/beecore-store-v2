@@ -146,6 +146,8 @@ github.com/teivah/onecontext v1.3.0 h1:tbikMhAlo6VhAuEGCvhc8HlTnpX4xTNPTOseWuhO1
 github.com/teivah/onecontext v1.3.0/go.mod h1:hoW1nmdPVK/0jrvGtcx8sCKYs2PiS4z0zzfdeuEVyb0=
 github.com/v8tix/beecore-auth-v3-mod v1.0.8 h1:Zw8S0+C5+A32LCI+pD5oNcmSI458fxVSXqUvBEfDcrQ=
 github.com/v8tix/beecore-auth-v3-mod v1.0.8/go.mod h1:v9/bxoen7j3VfR15g8XUPz22VCKqTxnbSXDqrP7xv1k=
+github.com/v8tix/beecore-eda/v2 v2.1.0 h1:d7lFktii+YaOsSth154tMEbnN2KeWGjxPAckYNMglnI=
+github.com/v8tix/beecore-eda/v2 v2.1.0/go.mod h1:N9XIaHkXaoKJY1olouomqcXXiyYGxMrcbxYxLkbHZBI=
 github.com/v8tix/beecore-hash-mod v1.0.4 h1:PP0aJVbgW7iJ6P4hQVjzPUEG7I2SPwwi1OsWCOJAobs=
 github.com/v8tix/beecore-hash-mod v1.0.4/go.mod h1:HvbEFcMsflaRzqqHIuvJ9JJgBgD20JZa9H4vRVo6UIc=
 github.com/v8tix/beecore-http v1.3.2 h1:p1Gg5G6Vgz9XtZI92DlN/z6sFCCygXHjs+uKq+Wtmn4=
