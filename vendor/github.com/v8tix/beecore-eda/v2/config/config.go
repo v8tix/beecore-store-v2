@@ -352,6 +352,70 @@ func (o *OpenAI) GetBaseURL() string {
 	return o.BaseURL
 }
 
+// Search holds tuning parameters for beecore-stores' hybrid product search
+// (full text + trigram + vector, fused via Reciprocal Rank Fusion).
+// Algorithm-tuning knobs, not credentials or a connection -- like OpenAI
+// above, callers read these fields (via the getters below, for their
+// defaults) directly.
+type Search struct {
+	// CandidatePoolSize is how many results each search signal (FTS,
+	// trigram, vector) contributes as input to fusion, independent of the
+	// page size the caller actually asked for -- fusion needs enough
+	// candidates from each signal to produce a meaningful merged order
+	// before pagination slices it down. Also caps beecore-stores'
+	// CountFullTextSearch total: for a search matching more than roughly
+	// 3*CandidatePoolSize products (worst case, no overlap between
+	// signals), the reported count stops growing past that ceiling even
+	// though more matching rows exist. Deliberate, not a bug -- a true,
+	// unbounded count would mean scanning the whole catalog per search.
+	CandidatePoolSize int `json:"candidate_pool_size,omitempty"`
+	// MaxVectorDistance caps how far (cosine distance, pgvector's <=>
+	// operator, 0 = identical, 2 = opposite) a product's embedding may be
+	// from the query embedding to count as a vector-search match at all.
+	// Without this, vector search returns the N nearest neighbors
+	// unconditionally -- with a small catalog (or one with nothing
+	// genuinely related to the query), that means a completely unrelated
+	// product gets returned as if it were a real match, just because it
+	// happened to be the least-far option among however many embeddings
+	// exist. Confirmed live in beecore-stores: searching "uno" against a
+	// catalog containing only an unrelated AI/Go book returned that book
+	// via the vector signal alone (FTS and trigram both correctly found
+	// zero matches) purely because it was the nearest -- and only --
+	// embedding in the table.
+	//
+	// 0.65 (the default below) is a starting point, not an
+	// empirically-tuned value the way pg_trgm.word_similarity_threshold's
+	// 0.3 is (see beecore-migrations-v3's migration for that one) -- there
+	// wasn't a large enough real catalog to tune against. It was chosen to
+	// keep both ends of one real, verified pair of cases: "uno" against
+	// that same unrelated book (must be excluded, measured cosine distance
+	// ~0.92) and a Spanish query ("Necesito un libro técnico que explique
+	// cómo construir interfaces web para agentes de inteligencia
+	// artificial usando Go") against the same book (must still match --
+	// that's the cross-lingual semantic match vector search exists for;
+	// measured cosine distance ~0.37). Revisit once a real, varied catalog
+	// exists to tune against properly.
+	MaxVectorDistance float64 `json:"max_vector_distance,omitempty"`
+}
+
+// GetCandidatePoolSize returns the configured candidate pool size, defaulting to 50.
+func (s *Search) GetCandidatePoolSize() int {
+	if s.CandidatePoolSize == 0 {
+		return 50
+	}
+
+	return s.CandidatePoolSize
+}
+
+// GetMaxVectorDistance returns the configured max vector distance, defaulting to 0.65.
+func (s *Search) GetMaxVectorDistance() float64 {
+	if s.MaxVectorDistance == 0 {
+		return 0.65
+	}
+
+	return s.MaxVectorDistance
+}
+
 // Payphone holds Payphone payment-gateway configuration.
 type Payphone struct {
 	Token       string `json:"token,omitempty"`
@@ -488,6 +552,7 @@ type Cfg struct {
 	Session            Session            `json:"session"`
 	Worker             Worker             `json:"worker"`
 	OpenAI             OpenAI             `json:"openai"`
+	Search             Search             `json:"search"`
 	Payphone           Payphone           `json:"payphone"`
 	BusinessParameters BusinessParameters `json:"business_parameters"`
 	Outbox             OutboxPartition    `json:"outbox"`

@@ -359,14 +359,14 @@ github.com/teivah/onecontext
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-auth-v3-mod/model
 github.com/v8tix/beecore-auth-v3-mod/repository
-# github.com/v8tix/beecore-eda/v2 v2.1.0
+# github.com/v8tix/beecore-eda/v2 v2.2.0
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-eda/v2/config
 github.com/v8tix/beecore-eda/v2/smtp
 # github.com/v8tix/beecore-hash-mod v1.0.4
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-hash-mod
-# github.com/v8tix/beecore-http v1.3.2 => ../beecore-http
+# github.com/v8tix/beecore-http v1.4.0
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-http/messages/baskets/v1
 github.com/v8tix/beecore-http/messages/common/v1
