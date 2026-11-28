@@ -4,6 +4,8 @@ go 1.27.4
 
 //replace github.com/v8tix/beecore-eda v1.2.0 => ../beecore-eda
 
+replace github.com/v8tix/beecore-eda/v2 v2.0.3 => ../beecore-eda
+
 //replace github.com/v8tix/beecore-auth-v3-mod v1.0.5 => ../beecore-auth-v3-mod
 
 //replace github.com/v8tix/beecore-http v0.1.0 => ../beecore-http
