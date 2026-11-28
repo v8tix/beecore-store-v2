@@ -366,7 +366,7 @@ github.com/v8tix/beecore-eda/v2/smtp
 # github.com/v8tix/beecore-hash-mod v1.0.4
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-hash-mod
-# github.com/v8tix/beecore-http v1.3.2 => ../beecore-http
+# github.com/v8tix/beecore-http v1.4.0
 ## explicit; go 1.27.4
 github.com/v8tix/beecore-http/messages/baskets/v1
 github.com/v8tix/beecore-http/messages/common/v1

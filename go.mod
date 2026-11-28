@@ -10,7 +10,7 @@ go 1.27.4
 
 //replace github.com/v8tix/beecore-http v0.1.0 => ../beecore-http
 
-replace github.com/v8tix/beecore-http v1.3.2 => ../beecore-http
+//replace github.com/v8tix/beecore-http v1.3.2 => ../beecore-http
 
 //replace github.com/v8tix/kawa v1.0.2 => ../../kawa
 
@@ -24,7 +24,7 @@ require (
 	github.com/redis/go-redis/v9 v9.23.0
 	github.com/stretchr/testify v1.12.1
 	github.com/v8tix/beecore-eda/v2 v2.1.0
-	github.com/v8tix/beecore-http v1.3.2
+	github.com/v8tix/beecore-http v1.4.0
 	github.com/v8tix/jsonx v1.0.1
 	github.com/v8tix/kawa v1.0.5
 	golang.org/x/crypto v0.59.0
