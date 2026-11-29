@@ -3,3 +3,11 @@
         border-right: 1px solid var(--falcon-border-color);
     }
 }
+
+/* pt-6 (4rem) replaces the theme's default pt-8 (7.5rem) on the footer
+   mission section -- the back-to-top button's -7.5rem offset is tuned
+   for that larger padding, so it needs the matching smaller offset to
+   still sit right on the section's top edge instead of drifting up. */
+.footer-mission .btn-back-to-top {
+    top: -4rem;
+}
