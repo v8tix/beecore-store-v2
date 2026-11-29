@@ -14,9 +14,11 @@
   --falcon-bg-choices-close-button: #f6ebe4;
   --falcon-dropdown-link-hover-bg-global: #FBF6F3;
   --falcon-popover-header-bg-global: #FBF6F3;
+  --falcon-card-gradient: linear-gradient(135deg, #FAF8FF, #EAF7FE);
 }
 
 [data-bs-theme=dark] {
+  --falcon-card-gradient: linear-gradient(45deg, #141515, #262828);
   --falcon-bg-navbar-glass: rgba(20, 21, 21, 0.96);
   --falcon-notification-title-bg: #262828;
   --falcon-notification-unread-bg: #353838;
@@ -28,5 +30,15 @@
   --falcon-bg-choices-close-button: #494d4d;
   --falcon-dropdown-link-hover-bg-global: #262828;
   --falcon-popover-header-bg-global: #262828;
+}
+
+.bg-card-gradient {
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.bg-auth-card-shape {
+  background-size: cover;
+  background-position: center;
 }
 /*# sourceMappingURL=user.css.map */
