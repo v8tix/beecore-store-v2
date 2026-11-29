@@ -1,0 +1,5 @@
+@media (min-width: 992px) {
+    .border-end-lg-soft {
+        border-right: 1px solid var(--falcon-border-color);
+    }
+}
